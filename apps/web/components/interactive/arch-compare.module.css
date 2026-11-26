@@ -1,0 +1,235 @@
+.root {
+  --ac-bg: #ffffff;
+  --ac-stage-bg: #ffffff;
+  --ac-chrome: #faf9f6;
+  --ac-surface: #f2f0ea;
+  --ac-fg: #262523;
+  --ac-body: #47443f;
+  --ac-muted: #6e6a63;
+  --ac-hairline: #e7e4dc;
+  --ac-accent: #b5442e;
+  --ac-primary: #47758f;
+  --ac-mono: "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", monospace;
+  font-family: var(--font-editorial-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif);
+  color: var(--ac-fg);
+  line-height: 1.5;
+  text-align: left;
+}
+
+:global(.dark) .root {
+  --ac-bg: #1c1b19;
+  --ac-stage-bg: #f8f7f3;
+  --ac-chrome: #181715;
+  --ac-surface: #262522;
+  --ac-fg: #e4e1da;
+  --ac-body: #c5c0b6;
+  --ac-muted: #9c978e;
+  --ac-hairline: #2e2d29;
+  --ac-accent: #d29a8b;
+  --ac-primary: #9cc7dd;
+}
+
+.shell {
+  background: var(--ac-bg);
+  border: 1px solid var(--ac-hairline);
+  border-radius: 10px;
+  overflow: clip;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 15px 20px 10px;
+  background: var(--ac-bg);
+  flex-wrap: wrap;
+}
+
+.heading {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ac-fg);
+  letter-spacing: -0.01em;
+}
+
+.lensRail {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--ac-surface);
+  flex-wrap: wrap;
+}
+
+.lensBtn {
+  display: inline-flex;
+  align-items: center;
+  block-size: 26px;
+  padding-inline: 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ac-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.lensBtn:hover:not(.lensActive) {
+  color: var(--ac-fg);
+}
+
+.lensBtn:focus-visible {
+  outline: 2px solid var(--ac-primary);
+  outline-offset: 2px;
+}
+
+.lensActive {
+  background: var(--ac-bg);
+  color: var(--ac-fg);
+  font-weight: 600;
+}
+
+.svgWrap {
+  padding: 4px 12px 12px;
+  background: var(--ac-bg);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.svgStage {
+  background: var(--ac-stage-bg);
+  border-radius: 8px;
+  overflow: clip;
+}
+
+.svgStage > svg {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 760px;
+  block-size: auto;
+  user-select: none;
+}
+
+.foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 20px;
+  background: var(--ac-chrome);
+  border-block-start: 1px solid var(--ac-hairline);
+}
+
+.footBadge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--ac-surface);
+  color: var(--ac-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.footText {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ac-body);
+  text-wrap: pretty;
+}
+
+.footText :global(strong) {
+  color: var(--ac-fg);
+  font-weight: 600;
+}
+
+.footText :global(code) {
+  font-family: var(--ac-mono);
+  font-size: 0.89em;
+  font-weight: 500;
+  color: var(--ac-fg);
+  font-variant-ligatures: none;
+}
+
+/* SVG Typography & Structural Muting */
+.svgWrap :global(.svg-sans) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.svgWrap :global(.svg-mono) {
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-variant-ligatures: none;
+}
+
+.svgWrap :global(.f-item) {
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.n-card) {
+  fill: #ffffff !important;
+  stroke: #e4e1d8 !important;
+  stroke-width: 1.2 !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.n-stack) {
+  fill: #faf9f5 !important;
+  stroke: #ece9e0 !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.n-pill-bg) {
+  fill: #f7f6f2 !important;
+  stroke: #e7e4dc !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.n-title) {
+  fill: #98938a !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.n-sub),
+.svgWrap :global(.f-item.is-muted) :global(.n-pill-txt) {
+  fill: #b4afa6 !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.e-line) {
+  stroke: #e2dfd7 !important;
+  stroke-width: 1.3 !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.e-line[marker-end]) {
+  marker-end: var(--arr-muted) !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.e-pill-bg) {
+  fill: #faf9f6 !important;
+  stroke: #e7e4dc !important;
+}
+
+.svgWrap :global(.f-item.is-muted) :global(.e-pill-txt) {
+  fill: #ada89f !important;
+}
+
+.svgWrap :global(.f-item.is-spot) :global(.n-card) {
+  stroke-width: 2.1 !important;
+}
+
+.svgWrap :global(.f-item.is-spot) :global(.e-line) {
+  stroke-width: 2.5 !important;
+}
+
+@container interactive-figure (max-width: 600px) {
+  .head {
+    padding: 12px 14px 8px;
+  }
+  .foot {
+    padding: 11px 14px;
+    flex-direction: column;
+    gap: 6px;
+  }
+}

@@ -10,6 +10,7 @@ import { remarkMediaDirectives } from "@/lib/remark-media-directives";
 import { InlineMedia } from "./inline-media";
 import { WorkReference } from "./work-reference";
 import { MarkdownImage } from "./markdown-image";
+import { ArchCompareBlock, StepPlayerBlock } from "./interactive/interactive-blocks";
 import { cn } from "@/lib/utils";
 import { rehypeEditorialSummary } from "@/lib/rehype-editorial-summary";
 import { rehypeCaption } from "@/lib/rehype-caption";
@@ -127,6 +128,12 @@ export function MarkdownSurface({
             },
             "work-reference": ({ id }: { id?: string }) =>
               id && /^[0-9a-f-]{36}$/i.test(id) ? <WorkReference id={id} dataRoot={staticDataRoot()} /> : null,
+            "step-player": ({ scene, heading }: { scene?: string; heading?: string }) => (
+              <StepPlayerBlock scene={scene} heading={heading} />
+            ),
+            "arch-compare": ({ diagram, heading }: { diagram?: string; heading?: string }) => (
+              <ArchCompareBlock diagram={diagram} heading={heading} />
+            ),
             a: ({ href, children, ...props }) => (
               <a
                 href={href}

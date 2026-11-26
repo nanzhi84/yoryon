@@ -9,7 +9,7 @@ export function mapSearchText(tree: Node, decorate = false) {
   let text = '';
   const nodes: SearchNode[] = [];
   function walk(node: Node) {
-    if (['img', 'video-player', 'audio-player', 'work-reference'].includes(node.tagName ?? '')) return;
+    if (['img', 'video-player', 'audio-player', 'work-reference', 'step-player', 'arch-compare'].includes(node.tagName ?? '')) return;
     if (node.type === 'text') {
       // remark-rehype's layout whitespace between blocks is not visible text.
       return;

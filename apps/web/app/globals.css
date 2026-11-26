@@ -144,7 +144,25 @@ body {
 .prose-yoryon .captioned-image img { margin-bottom: 0; }
 .prose-yoryon .captioned-image + .editorial-caption { margin-top: 6px; }
 .prose-yoryon .not-prose { font-family: var(--font-sans); }
-.prose-yoryon pre { border-radius: 4px; font-size: 13px; line-height: 1.6; }
+/* Wide editorial breakout for interactive figures (breaks out cleanly from 660px prose column) */
+.prose-yoryon .editorial-breakout {
+  inline-size: min(1080px, calc(100dvw - 48px));
+  margin-inline: calc(50% - min(1080px, calc(100dvw - 48px)) / 2);
+  margin-block: 32px 12px;
+  overflow-wrap: normal;
+  container: interactive-figure / inline-size;
+}
+.prose-yoryon .editorial-breakout + .editorial-caption {
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .prose-yoryon .editorial-breakout {
+    inline-size: 100%;
+    margin-inline: 0;
+    margin-block: 24px 10px;
+  }
+}
+.prose-yoryon :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) { border-radius: 4px; font-size: 13px; line-height: 1.6; }
 .prose-yoryon :where(li > pre):not(:where([class~="not-prose"] *)) { margin-block: 12px 16px; }
 .prose-yoryon .table-scroll { overflow-x: auto; margin-block: 24px; -webkit-overflow-scrolling: touch; }
 .prose-yoryon .table-scroll > table { margin-block: 0; font-size: 14px; line-height: 1.65; }
@@ -202,11 +220,11 @@ body {
 }
 
 /* Both highlighted and plain code blocks follow the site's class-based theme. */
-.prose-yoryon pre {
+.prose-yoryon :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   color: #24292e;
   background-color: #f6f8fa;
 }
-.dark .prose-yoryon pre {
+.dark .prose-yoryon :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   color: #e1e4e8;
   background-color: #24292e;
 }
@@ -218,14 +236,14 @@ body {
 }
 
 /* Reading code uses the reference font/metrics; UI/feed density stays separate. */
-.editorial-reader .prose-yoryon code { font-family: var(--font-editorial-mono); font-size: .86em; font-weight: 400; }
-.editorial-reader .prose-yoryon :not(pre) > code { color: var(--reading-code); background: var(--reading-surface); padding: 2px 5px; border-radius: 3px; }
-.editorial-reader .prose-yoryon pre { padding: 16px 18px; color: var(--reading-code); background: var(--reading-surface); tab-size: 4; }
-.editorial-reader .prose-yoryon pre code { font-size: 13px; line-height: 1.6; white-space: pre; }
+.editorial-reader .prose-yoryon :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) { font-family: var(--font-editorial-mono); font-size: .86em; font-weight: 400; }
+.editorial-reader .prose-yoryon :where(:not(pre) > code):not(:where([class~="not-prose"], [class~="not-prose"] *)) { color: var(--reading-code); background: var(--reading-surface); padding: 2px 5px; border-radius: 3px; }
+.editorial-reader .prose-yoryon :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) { padding: 16px 18px; color: var(--reading-code); background: var(--reading-surface); tab-size: 4; }
+.editorial-reader .prose-yoryon :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) { font-size: 13px; line-height: 1.6; white-space: pre; }
 @media (max-width: 640px) {
-  .editorial-reader .prose-yoryon pre { padding: 14px; }
+  .editorial-reader .prose-yoryon :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) { padding: 14px; }
   .editorial-reader .prose-yoryon > pre { margin-inline: -8px; }
-  .editorial-reader .prose-yoryon pre code { font-size: 12px; }
+  .editorial-reader .prose-yoryon :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) { font-size: 12px; }
 }
 
 ::highlight(search-hit) { background-color: #fde047; color: #18181b; }

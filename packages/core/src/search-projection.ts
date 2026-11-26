@@ -10,8 +10,16 @@ import { parser } from './markdown';
 export function searchProjection(markdown: string) {
   const tree = parser.parse(markdown);
   function media(node: any) {
-    if (node.type === 'leafDirective' && ['video', 'audio', 'work'].includes(node.name)) {
-      node.data = { hName: node.name === 'work' ? 'work-reference' : `${node.name}-player`, hProperties: {} };
+    if (node.type === 'leafDirective' && ['video', 'audio', 'work', 'step-player', 'arch-compare'].includes(node.name)) {
+      node.data = {
+        hName:
+          node.name === 'work'
+            ? 'work-reference'
+            : node.name === 'video' || node.name === 'audio'
+              ? `${node.name}-player`
+              : node.name,
+        hProperties: {},
+      };
     }
     node.children?.forEach(media);
   }

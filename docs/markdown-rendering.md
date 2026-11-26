@@ -99,9 +99,15 @@ const title = "示例";
 ::video{src="media/video.mp4"}
 
 ::work{id="目标作品的真实UUID"}
+
+::step-player{scene="mcp-stdio" heading="可选自定义标题"}
+
+::arch-compare{diagram="mcp-remote-evolution" heading="可选自定义标题"}
 ```
 
 音视频与作品引用指令独占一行，并与相邻段落用空行分开。发布阶段登记本地媒体并改写为 `/api/media/<uuid>`；不要手写或保存会过期的签名地址。作品引用用现有作品 UUID，展示目标当前允许的摘要，不嵌入未授权全文。图片的替代文字既描述图片，也用于图片预览按钮；可点击打开，Esc 关闭。
+
+交互图解指令 `::step-player`（步进 Canvas 动画与协议报文面板）和 `::arch-compare`（多维度镜头静态架构对比 SVG）同样独占一行并以空行分隔，在桌面端自动横向扩展至最高 1080px（`.editorial-breakout`），窄屏回落为全宽；其后紧跟的 `**图 N**` 保持在 660px 阅读列内。两类交互指令通过 `next/dynamic` 按需加载，不计入普通正文搜索文本节点，保持 UTF-16 偏移一致；新增场景或架构图分别在 `apps/web/components/interactive/step-scenes/` 与 `apps/web/components/interactive/arch-diagrams/` 注册即可复用。
 
 代码块指定语言时，公开服务端正文按已支持语言使用 Shiki 高亮；客户端帖子展开和私有全文不加载服务端 Shiki，保留普通代码。未知语言按普通代码显示。代码块独立横向滚动，正文和长链接在阅读列内换行。
 
@@ -177,7 +183,8 @@ Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", seri
 
 实现入口：
 
-- `apps/web/components/markdown-surface.tsx`：Markdown 与媒体渲染。
+- `apps/web/components/markdown-surface.tsx`：Markdown、媒体与交互指令渲染。
+- `apps/web/components/interactive/`：可复用步进动画（`StepPlayer`）、架构对比图（`ArchCompare`）及各自场景注册表。
 - `apps/web/lib/rehype-editorial-summary.ts`：可选要点卡片。
 - `apps/web/lib/rehype-caption.ts`、`components/caption.tsx`：Caption 识别与展示。
 - `apps/web/components/markdown.tsx`：公开服务端代码高亮。
