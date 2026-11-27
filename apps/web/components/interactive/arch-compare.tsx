@@ -19,6 +19,7 @@ export function ArchCompare({
 
   const [activeLens, setActiveLens] = useState<string>(spec?.lenses[0]?.id ?? "all");
   const svgContainerRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     const container = svgContainerRef.current;
@@ -45,14 +46,36 @@ export function ArchCompare({
       <div className={styles.shell}>
         <div className={styles.head}>
           <span className={styles.heading}>{headingText}</span>
-          <div className={styles.lensRail} role="tablist" aria-label="切换对照视角">
-            {spec.lenses.map((lens) => {
+          <div
+            className={styles.lensRail}
+            role="tablist"
+            aria-label="切换对照视角"
+            onKeyDown={(e) => {
+              const len = spec.lenses.length;
+              const cur = spec.lenses.findIndex((l) => l.id === activeLens);
+              if (cur < 0) return;
+              let next = cur;
+              if (e.key === "ArrowRight") next = (cur + 1) % len;
+              else if (e.key === "ArrowLeft") next = (cur - 1 + len) % len;
+              else if (e.key === "Home") next = 0;
+              else if (e.key === "End") next = len - 1;
+              else return;
+              e.preventDefault();
+              setActiveLens(spec.lenses[next]!.id);
+              tabRefs.current[next]?.focus();
+            }}
+          >
+            {spec.lenses.map((lens, idx) => {
               const selected = lens.id === activeLens;
               return (
                 <button
                   key={lens.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
                   type="button"
                   role="tab"
+                  tabIndex={selected ? 0 : -1}
                   className={`${styles.lensBtn} ${selected ? styles.lensActive : ""}`}
                   aria-selected={selected}
                   onClick={() => setActiveLens(lens.id)}

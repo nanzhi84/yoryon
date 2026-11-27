@@ -10,7 +10,7 @@ export const CHANNEL_ACCENT: Record<WireTagClass, string> = {
 };
 
 const CORE_VALUE_RE =
-  /^(tools\/call|initialize|subscriptions\/listen|notifications\/cancelled|notifications\/subscriptions\/acknowledged|scan_repo|git_status|query_ledger|check_stock|refund_order|input_required|refunded|clean main|endpoint|message|text\/event-stream|application\/json|2026-07-28|sess_84d|s_9f3a|Replica [ABC]|pipe)$/;
+  /^(tools\/call|tools\/list|initialize|server\/discover|subscriptions\/listen|notifications\/cancelled|notifications\/subscriptions\/acknowledged|skills\/list|skills\/get|resources\/read|events\/list|events\/subscribe|events\/stream|events\/poll|tasks\/create|tasks\/get|io\.modelcontextprotocol\/skills|io\.modelcontextprotocol\/events|io\.modelcontextprotocol\/tasks|io\.modelcontextprotocol\/ui|text\/html;profile=mcp-app|scan_repo|git_status|query_ledger|check_stock|refund_order|listIssues|getIssueStats|analyze_auth_logs|jira-triage|security\.alert\.opened|input_required|refunded|clean main|endpoint|message|text\/event-stream|application\/json|2026-07-28|sess_84d|s_9f3a|Replica [ABC]|pipe|webhook|working|completed|hot_swapped|p0)$/;
 
 export function escHtml(str: string): string {
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -88,7 +88,7 @@ function tryParseJson(str: string): unknown | null {
 function formatProtocolSingleLine(core: string, isError: boolean): string {
   if (!core.trim()) return "";
 
-  if (core.trim().startsWith("#")) {
+  if (core.trim().startsWith("#") || core.trim().startsWith("//")) {
     return `<span class="t-cmt">${escHtml(core)}</span>`;
   }
 
