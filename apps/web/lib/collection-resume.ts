@@ -21,6 +21,12 @@ export function useCollectionResume(id: string, lookup: string, items: ChapterIt
       const known = items.find(item => item.id === position.chapterId) ?? (first?.id === position.chapterId ? first : null);
       if (known) { setLast(known); return; }
       setLast(null);
+      if (items.length >= total) {
+        if (readCollectionPosition(id)?.chapterId === position.chapterId) {
+          try { localStorage.removeItem(collectionPositionKey(id)); } catch { /* Optional storage. */ }
+        }
+        return;
+      }
       active = new AbortController();
       const cache = reload ? "reload" : "force-cache";
       reload = false;
