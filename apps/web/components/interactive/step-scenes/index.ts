@@ -13,3 +13,7 @@ const STEP_SCENES: ReadonlyMap<string, StepSceneDefinition<any>> = new Map<strin
 export function getStepScene(id: string): StepSceneDefinition<any> | null {
   return STEP_SCENES.get(id) ?? null;
 }
+
+export function listStepSceneIds(): string[] {
+  return Array.from(STEP_SCENES.keys());
+}

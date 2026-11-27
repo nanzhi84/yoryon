@@ -9,3 +9,7 @@ export function getArchDiagram(id: string, uid: string): ArchCompareDiagram | nu
   const factory = DIAGRAM_FACTORIES.get(id);
   return factory ? factory(uid) : null;
 }
+
+export function listArchDiagramIds(): string[] {
+  return Array.from(DIAGRAM_FACTORIES.keys());
+}

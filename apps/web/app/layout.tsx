@@ -17,6 +17,11 @@ export const metadata: Metadata = {
 const themeScript = `
 (function () {
   try {
+    if (location.pathname.indexOf('/embed/') === 0) {
+      var q = new URLSearchParams(location.search).get('theme');
+      document.documentElement.classList.toggle('dark', q === 'dark');
+      return;
+    }
     var stored = localStorage.getItem('theme');
     var dark = stored === 'dark';
     document.documentElement.classList.toggle('dark', dark);
@@ -35,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Suspense fallback={null}>
             <NavigationMemory />
           </Suspense>
-          <div className="mx-auto min-h-screen max-w-[708px] px-6">
+          <div className="site-shell mx-auto min-h-screen max-w-[708px] px-6">
             <ReaderNavigationProvider>{children}</ReaderNavigationProvider>
           </div>
         </BrowseNavigationProvider>

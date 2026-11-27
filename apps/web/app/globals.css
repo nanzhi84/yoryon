@@ -275,6 +275,24 @@ body {
   .reader-skeleton::after { animation: none; display: none; }
 }
 
+/* Frameless static embed routes (/embed/*) bypass the 708px blog shell */
+body:has([data-embed-root]) {
+  min-height: 0;
+  background: var(--background);
+}
+.site-shell:has([data-embed-root]) {
+  max-width: none;
+  min-height: 0;
+  padding-inline: 0;
+  margin: 0;
+}
+.embed-page-root {
+  inline-size: 100%;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding: 6px;
+}
+
 /* Short posts preserve authored blank lines instead of collapsing Markdown block gaps. */
 .prose-post { display: flow-root; --post-line-height: 31.45px; }
 .prose-post.prose-feed { --post-line-height: 24px; }

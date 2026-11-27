@@ -4,7 +4,15 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { getArchDiagram } from "./arch-diagrams";
 import styles from "./arch-compare.module.css";
 
-export function ArchCompare({ diagram, heading }: { diagram: string; heading?: string | undefined }) {
+export function ArchCompare({
+  diagram,
+  heading,
+  embed = false,
+}: {
+  diagram: string;
+  heading?: string | undefined;
+  embed?: boolean | undefined;
+}) {
   const rawId = useId();
   const uid = useMemo(() => `ac-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`, [rawId]);
   const spec = useMemo(() => getArchDiagram(diagram, uid), [diagram, uid]);
@@ -28,8 +36,12 @@ export function ArchCompare({ diagram, heading }: { diagram: string; heading?: s
   const headingText = heading?.trim() || spec.defaultHeading;
   const currentLens = spec.lenses.find((l) => l.id === activeLens) ?? spec.lenses[0]!;
 
+  const wrapperClass = embed
+    ? `not-prose ${styles.embedContainer} ${styles.root}`
+    : `not-prose editorial-breakout ${styles.root}`;
+
   return (
-    <div className={`not-prose editorial-breakout ${styles.root}`}>
+    <div className={wrapperClass}>
       <div className={styles.shell}>
         <div className={styles.head}>
           <span className={styles.heading}>{headingText}</span>

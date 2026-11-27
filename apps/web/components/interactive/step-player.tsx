@@ -29,6 +29,8 @@ interface SurfaceProps {
   autoPlay: boolean;
   pausedByModal: boolean;
   isZoomView: boolean;
+  zoomButtonLabel: string;
+  zoomButtonAriaLabel: string;
   onSelectStep: (idx: number) => void;
   onReplay: () => void;
   onCycleSpeed: () => void;
@@ -45,6 +47,8 @@ function StepPlayerSurface({
   autoPlay,
   pausedByModal,
   isZoomView,
+  zoomButtonLabel,
+  zoomButtonAriaLabel,
   onSelectStep,
   onReplay,
   onCycleSpeed,
@@ -546,11 +550,11 @@ function StepPlayerSurface({
               <button
                 type="button"
                 className={styles.quietBtn}
-                aria-label={isZoomView ? "退出放大视图 (Esc)" : "放大查看交互动画"}
+                aria-label={zoomButtonAriaLabel}
                 autoFocus={isZoomView}
                 onClick={onToggleZoom}
               >
-                {isZoomView ? "✕ 关闭 (Esc)" : "⛶ 放大"}
+                {zoomButtonLabel}
               </button>
             </div>
           </div>
@@ -703,7 +707,15 @@ function StepPlayerSurface({
   );
 }
 
-export function StepPlayer({ scene, heading }: { scene: string; heading?: string | undefined }) {
+export function StepPlayer({
+  scene,
+  heading,
+  embed = false,
+}: {
+  scene: string;
+  heading?: string | undefined;
+  embed?: boolean | undefined;
+}) {
   const sceneDef = getStepScene(scene);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -712,8 +724,22 @@ export function StepPlayer({ scene, heading }: { scene: string; heading?: string
   const [speedIdx, setSpeedIdx] = useState(1);
   const [autoPlay, setAutoPlay] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
+  const [isFramed, setIsFramed] = useState(false);
+
+  useEffect(() => {
+    if (!embed) return;
+    try {
+      setIsFramed(window.self !== window.top);
+    } catch {
+      setIsFramed(true);
+    }
+  }, [embed]);
 
   const handleToggleZoom = useCallback(() => {
+    if (embed && isFramed) {
+      window.open(window.location.href, "_blank", "noopener,noreferrer");
+      return;
+    }
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (dlg.open) {
@@ -722,7 +748,7 @@ export function StepPlayer({ scene, heading }: { scene: string; heading?: string
       setIsZoomed(true);
       dlg.showModal();
     }
-  }, []);
+  }, [embed, isFramed]);
 
   // Safari fallback for closedby="any" light dismiss
   useEffect(() => {
@@ -785,9 +811,20 @@ export function StepPlayer({ scene, heading }: { scene: string; heading?: string
     onToggleZoom: handleToggleZoom,
   };
 
+  const openInNewTab = embed && isFramed;
+  const wrapperClass = embed
+    ? `not-prose ${styles.embedContainer} ${styles.root}`
+    : `not-prose editorial-breakout ${styles.root}`;
+
   return (
-    <div className={`not-prose editorial-breakout ${styles.root}`}>
-      <StepPlayerSurface {...sharedProps} pausedByModal={isZoomed} isZoomView={false} />
+    <div className={wrapperClass}>
+      <StepPlayerSurface
+        {...sharedProps}
+        pausedByModal={isZoomed}
+        isZoomView={false}
+        zoomButtonLabel={openInNewTab ? "↗ 全屏" : "⛶ 放大"}
+        zoomButtonAriaLabel={openInNewTab ? "在新窗口全屏打开交互动画" : "放大查看交互动画"}
+      />
       <dialog
         ref={dialogRef}
         className={styles.zoomDialog}
@@ -795,7 +832,15 @@ export function StepPlayer({ scene, heading }: { scene: string; heading?: string
         {...({ closedby: "any" } as Record<string, string>)}
       >
         <div className={styles.zoomSlot}>
-          {isZoomed && <StepPlayerSurface {...sharedProps} pausedByModal={false} isZoomView={true} />}
+          {isZoomed && (
+            <StepPlayerSurface
+              {...sharedProps}
+              pausedByModal={false}
+              isZoomView={true}
+              zoomButtonLabel="✕ 关闭 (Esc)"
+              zoomButtonAriaLabel="退出放大视图 (Esc)"
+            />
+          )}
         </div>
       </dialog>
     </div>

@@ -1,3 +1,8 @@
+.embedContainer {
+  inline-size: 100%;
+  container: interactive-figure / inline-size;
+}
+
 .root {
   --ac-bg: #ffffff;
   --ac-stage-bg: #ffffff;
