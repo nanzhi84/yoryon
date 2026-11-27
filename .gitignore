@@ -6,33 +6,22 @@ coverage/
 *.log
 .DS_Store
 
-# env / secrets
+# local env & untracked legacy workspace dirs
 .env
 .env.*
-!.env.example
-
-# historical local acceptance data (preserve existing previews)
-e2e/test-results/
-e2e/playwright-report/
-e2e/.data/
-
-# local media storage (dev/e2e filesystem storage)
+e2e/
 .storage/
-
-# CLI publish scratch
-*.tmp
+.vercel
 
 # build info
 *.tsbuildinfo
-.vercel
 
 # local acceptance artifacts
 artifacts/
 
-# Local authoring drafts (never publish or commit automatically)
+# Local authoring drafts & build locks (never publish or commit automatically)
 .local/
 
 # Generated static build output
 apps/web/out/
-
 apps/web/public/data/static/
