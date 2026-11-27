@@ -1,0 +1,8 @@
+id: 8c4d9f12-6e7b-4a31-9c52-1f8b3e0d7a64
+title: MCP 协议深度演进
+description: 按协议分层系统拆解 Model Context Protocol 两年的架构演进：第一篇追踪底层网络传输如何走向云原生无状态，第二篇拆解数据契约与 Code Mode 如何打破上下文瓶颈，第三篇串联官方扩展体系与常驻多智能体运行时全景。
+updatedAt: "2026-11-26T19:00:00.000Z"
+items:
+  - mcp-network-transport-evolution
+  - mcp-schema-and-code-mode
+  - mcp-extensions-and-agent-runtime
