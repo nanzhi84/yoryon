@@ -3,7 +3,7 @@ import { ChapterReading } from "./chapter-reading";
 import type { ContentDetail } from "@/lib/types";
 import { MarkdownBody } from "./markdown";
 export function ContentBody({ content }: { content: ContentDetail }) {
-  const mediaSizes = Object.fromEntries(content.media.map((m) => [m.mediaId, m]));
+  const mediaSizes = Object.fromEntries(content.media.map((m) => [m.src, m]));
   return (
     <>
       <ChapterReading contentId={content.id} />

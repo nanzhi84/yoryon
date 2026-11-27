@@ -1,7 +1,7 @@
 "use client";
 import { createContext, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import type { StaticContent } from "@yoryon/config/static-site";
+import type { StaticContent } from "@/lib/content/schema";
 import { rememberCollectionChapter } from "@/lib/collection-memory";
 type Entry = StaticContent["collections"][number];
 const Context = createContext<{

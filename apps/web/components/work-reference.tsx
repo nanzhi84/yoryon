@@ -42,7 +42,7 @@ export function WorkReference({ id, dataRoot }: { id: string; dataRoot: string }
       if (data.available !== true || typeof data.slug !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(data.slug) ||
         !["article", "post"].includes(data.type) || !["title", "summary", "description", "visibility"].every(key => typeof (raw as Record<string, unknown>)[key] === "string") ||
         (data.media !== null && (!data.media || typeof data.media.mediaId !== "string" || typeof data.media.mimeType !== "string" ||
-          typeof data.media.src !== "string" || !/^\/media\/[a-f0-9-]{36}\.[a-z0-9]+$/.test(data.media.src)))) throw new Error("invalid reference");
+          typeof data.media.src !== "string" || !/^\/media\/[a-zA-Z0-9._-]+$/.test(data.media.src)))) throw new Error("invalid reference");
       if (!controller.signal.aborted) {
         setCard(data);
         setState("ready");

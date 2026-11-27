@@ -1,11 +1,11 @@
-import type { readStaticCatalog } from "@yoryon/config/static-catalog";
-import type { StaticContent, StaticCollection } from "@yoryon/config/static-site";
+import type { readStaticCatalog } from "./content/catalog";
+import type { StaticContent, StaticCollection } from "./content/schema";
 import { PAGE_SIZE, pageItems } from "./pagination";
 import { listingMarkdown } from "./listing-markdown";
 import type { Listing } from "./listing";
 type Catalog = ReturnType<typeof readStaticCatalog>;
 const header = (page: number, total: number) => ({ schema: 1 as const, page, total });
-const markdownOptions = (c: Catalog) => ({ root: `/data/static/${c.version}`, media: c.mediaById });
+const markdownOptions = (c: Catalog) => ({ root: `/data/static/${c.version}` });
 export function feedListing(catalog: Catalog, all: readonly StaticContent[], page: number, pinned: boolean): Listing {
   return { ...header(page, all.length), kind: "feed", pinned, items: (pageItems(all, page) ?? []).map(c => ({
     kind: "content", id: c.id, type: c.type, slug: c.slug, title: c.title, description: c.description,

@@ -1,8 +1,9 @@
 import { resolve } from "node:path";
-import { readStaticCatalog } from "@yoryon/config/static-catalog";
+import { readStaticCatalog } from "./content/catalog";
 
 // Build/server boundary: never imported by client components.
-export const getCatalog = () => readStaticCatalog(resolve(process.cwd(), "../../content/site.json"));
+export const getCatalog = () =>
+  readStaticCatalog(resolve(process.cwd(), "../../content"), resolve(process.cwd(), "public"));
 export const getSite = () => getCatalog().site;
 export const getContents = () => getSite().contents;
 export const getContent = (slug: string) => getCatalog().bySlug.get(slug) ?? null;

@@ -1,0 +1,11 @@
+id: 553f9396-10dd-439c-9b42-6be8d7a2c340
+title: Git零基础学习
+description: 从零基础起步，系统梳理 Git 日常操作、底层对象存储、分支合并、多工作树并行、变基拣选与版本回退机制。
+updatedAt: "2026-11-17T08:05:00.000Z"
+items:
+  - git-getting-started
+  - git-core-model-and-objects
+  - git-branches-remote-and-merge
+  - git-worktree-parallel-dev
+  - git-cherry-pick-and-rebase
+  - git-undo-and-reflog

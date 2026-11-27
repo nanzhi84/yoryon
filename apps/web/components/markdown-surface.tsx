@@ -1,11 +1,10 @@
 import { rehypePostSpacing } from "@/lib/rehype-post-spacing";
-import { rehypeSearchText } from "@yoryon/config/search-text";
-import { mediaUrl } from "@/lib/media";
+import { rehypeSearchText } from "@/lib/content/search-text";
 import { staticDataRoot } from "@/lib/static-site";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkDirective from "remark-directive";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
-import { remarkGfmSubset } from "@yoryon/config/markdown-extensions";
+import { remarkGfmSubset } from "@/lib/content/markdown-extensions";
 import { remarkMediaDirectives } from "@/lib/remark-media-directives";
 import { InlineMedia } from "./inline-media";
 import { WorkReference } from "./work-reference";
@@ -18,24 +17,23 @@ import { Caption } from "./caption";
 import { rehypeHardBreaks } from "@/lib/rehype-hard-breaks";
 import { rehypeHeadingNumbers } from "@/lib/rehype-heading-numbers";
 
-function mediaIdFromSrc(src: unknown): string | null {
+function safeMediaSrc(src: unknown): string | null {
   if (typeof src !== "string") return null;
-  const m = /^\/api\/media\/([0-9a-f-]{36})/i.exec(src);
-  return m ? m[1]! : null;
+  const trimmed = src.trim();
+  if (/^\/media\/[a-zA-Z0-9._-]+$/.test(trimmed) || /^https:\/\//i.test(trimmed)) return trimmed;
+  return null;
 }
 
 export function MarkdownSurface({
   markdown,
   className,
   mediaSizes,
-  publicImages = false,
   preserveBlankLines = false,
   numberHeadings = false,
   components = {},
 }: {
   markdown: string;
   className?: string | undefined;
-  publicImages?: boolean;
   preserveBlankLines?: boolean;
   numberHeadings?: boolean;
   mediaSizes?:
@@ -85,13 +83,12 @@ export function MarkdownSurface({
               </div>
             ),
             img: ({ src, alt, node: _node, ...props }) => {
-              const size = mediaSizes ? mediaSizes[mediaIdFromSrc(src) ?? ""] : undefined;
-              const id = mediaIdFromSrc(src);
+              const resolved = typeof src === "string" ? src : "";
+              const size = mediaSizes?.[resolved];
               return (
                 // eslint-disable-next-line @next/next/no-img-element
                 <MarkdownImage
-                  src={id ? mediaUrl(id) : typeof src === "string" ? src : ""}
-
+                  src={resolved}
                   sizes="(max-width: 768px) 100vw, 768px"
                   alt={alt ?? ""}
                   loading="lazy"
@@ -105,24 +102,24 @@ export function MarkdownSurface({
               );
             },
             "video-player": ({ src }: { src?: string }) => {
-              const id = mediaIdFromSrc(src);
-              if (!id) return null;
+              const resolved = safeMediaSrc(src);
+              if (!resolved) return null;
               return (
                 <InlineMedia
-                  src={mediaUrl(id)}
+                  src={resolved}
                   kind="video"
-                  durationSec={mediaSizes?.[id]?.durationSec}
+                  durationSec={mediaSizes?.[resolved]?.durationSec}
                 />
               );
             },
             "audio-player": ({ src }: { src?: string }) => {
-              const id = mediaIdFromSrc(src);
-              if (!id) return null;
+              const resolved = safeMediaSrc(src);
+              if (!resolved) return null;
               return (
                 <InlineMedia
-                  src={mediaUrl(id)}
+                  src={resolved}
                   kind="audio"
-                  durationSec={mediaSizes?.[id]?.durationSec}
+                  durationSec={mediaSizes?.[resolved]?.durationSec}
                 />
               );
             },

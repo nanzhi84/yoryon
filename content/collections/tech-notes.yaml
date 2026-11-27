@@ -1,0 +1,8 @@
+id: 325b7eac-8987-480f-9b74-36e1af5fafa8
+title: 技术杂谈
+description: 不设固定主题的技术随笔与原理图解，记录平时研究到的架构设计、工程实践与新范式。
+updatedAt: "2026-09-18T16:00:00.000Z"
+items:
+  - workflow-to-agent-patterns
+  - deepseek-harness
+  - jev-typed-decisions

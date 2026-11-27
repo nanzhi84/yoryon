@@ -2,8 +2,8 @@ import { Fragment, isValidElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkDirective from "remark-directive";
-import { remarkGfmSubset } from "@yoryon/config/markdown-extensions";
-import { rehypeSearchText } from "@yoryon/config/search-text";
+import { remarkGfmSubset } from "./content/markdown-extensions";
+import { rehypeSearchText } from "./content/search-text";
 import { rehypePostSpacing } from "./rehype-post-spacing";
 import { rehypeHardBreaks } from "./rehype-hard-breaks";
 import { rehypeEditorialSummary } from "./rehype-editorial-summary";
@@ -14,8 +14,7 @@ import { richTags, safeRichProps, type RichNode } from "./listing";
 /** Compile once at build time. Only a small, inert display tree crosses the client boundary. */
 export function listingMarkdown(markdown: string, options: {
   simple?: boolean; root: string;
-  media: ReadonlyMap<string, { path: string }>;
-  sizes?: { mediaId: string; width: number | null; height: number | null; durationSec: number | null }[];
+  sizes?: { src: string; width: number | null; height: number | null; durationSec: number | null }[];
 }): RichNode[] {
   const tree = ReactMarkdown({
     children: markdown, skipHtml: true,
@@ -31,10 +30,8 @@ export function listingMarkdown(markdown: string, options: {
     if (value.type === Fragment) return children;
     if (typeof value.type !== "string" || !richTags.has(value.type)) return children;
     const props = safeRichProps(value.props);
-    const id = typeof props.src === "string" ? /^\/api\/media\/([0-9a-f-]{36})/i.exec(props.src)?.[1] : undefined;
-    if (id) {
-      props.src = options.media.get(id)?.path ?? "";
-      const size = options.sizes?.find(m => m.mediaId === id);
+    if (typeof props.src === "string") {
+      const size = options.sizes?.find(m => m.src === props.src);
       if (size?.width && size.height) { props.width = size.width; props.height = size.height; }
       if (size?.durationSec) props.durationSec = size.durationSec;
     }

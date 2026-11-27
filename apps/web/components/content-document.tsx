@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { StaticContent as ContentDetail } from "@yoryon/config/static-site";
+import type { StaticContent as ContentDetail } from "@/lib/content/schema";
 import { ContentView } from "./content-view";
 import { pageMetadata } from "@/lib/seo";
 import { contentStructuredData } from "@/lib/seo-structured";

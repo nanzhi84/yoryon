@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { readStaticCatalog } from "../packages/config/src/static-catalog";
+import type { readStaticCatalog } from "../apps/web/lib/content/catalog";
 import { feedListing, collectionListing, chapterListing, tagListing } from "../apps/web/lib/listing-build";
 import { pageCount } from "../apps/web/lib/pagination";
 import type { Listing } from "../apps/web/lib/listing";

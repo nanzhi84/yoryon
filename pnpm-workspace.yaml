@@ -1,9 +1,7 @@
 packages:
-  - "apps/*"
-  - "packages/*"
+  - "apps/web"
 allowBuilds:
-  argon2: true
   esbuild: true
-  sharp: true
+  sharp: false
 patchedDependencies:
   next@15.5.27: patches/next@15.5.27.patch

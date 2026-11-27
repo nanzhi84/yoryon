@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import type { StaticContent } from "@yoryon/config/static-site";
+import type { StaticContent } from "@/lib/content/schema";
 import { SiteHeader } from "./site-header";
 import { formatDate } from "@/lib/date";
 import { ChapterContextProvider } from "./chapter-reading";

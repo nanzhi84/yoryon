@@ -12,19 +12,16 @@ export async function MarkdownBody({
   markdown,
   className,
   mediaSizes,
-  publicImages = false,
   preserveBlankLines = false,
   numberHeadings = false,
 }: {
   markdown: string;
   className?: string;
-  /** mediaId → 尺寸（F08）：正文图片预留纵横比，避免加载撑开页面 */
+  /** media src → 尺寸：正文图片预留纵横比，避免加载撑开页面 */
   mediaSizes?: Record<
     string,
     { width: number | null; height: number | null; mimeType?: string; durationSec?: number | null }
   >;
-  /** Only the anonymous public DTO may use the gated shared byte cache. */
-  publicImages?: boolean;
   preserveBlankLines?: boolean;
   numberHeadings?: boolean;
 }) {
@@ -48,7 +45,6 @@ export async function MarkdownBody({
       markdown={markdown}
       className={className}
       mediaSizes={mediaSizes}
-      publicImages={publicImages}
       components={
         {
           code: ({ className, children, node, ...props }) => {

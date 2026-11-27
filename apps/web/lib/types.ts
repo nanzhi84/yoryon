@@ -1,5 +1,4 @@
-import type { ReaderLayout } from "@yoryon/config/reader-layout";
-/** 静态列表与阅读组件之间的显示模型；数据由本地快照投影。 */
+/** 静态列表与阅读组件之间的显示模型；数据由本地 Markdown 内容构建投影。 */
 
 export interface FeedTag {
   slug: string;
@@ -15,7 +14,6 @@ export interface FeedContentItem {
   description: string;
   /** 描述为空时，仅从匿名可见正文派生的摘要。 */
   excerpt?: string;
-  readerLayout?: ReaderLayout | null;
   visibility: "public" | "paid";
   coverMediaId: string | null;
   publishedAt: string | null;
@@ -39,6 +37,7 @@ export interface FeedResponse {
 }
 
 export interface ContentMediaItem {
+  src: string;
   mediaId: string;
   position: number;
   exposure: "free" | "paid";
