@@ -4,18 +4,32 @@ import { staticDataRoot } from "@/lib/static-site";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkDirective from "remark-directive";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { remarkGfmSubset } from "@/lib/content/markdown-extensions";
 import { remarkMediaDirectives } from "@/lib/remark-media-directives";
 import { InlineMedia } from "./inline-media";
 import { WorkReference } from "./work-reference";
 import { MarkdownImage } from "./markdown-image";
-import { ArchCompareBlock, StepPlayerBlock } from "./interactive/interactive-blocks";
+import { ArchCompareBlock, MathLabBlock, StepPlayerBlock } from "./interactive/interactive-blocks";
 import { cn } from "@/lib/utils";
 import { rehypeEditorialSummary } from "@/lib/rehype-editorial-summary";
 import { rehypeCaption } from "@/lib/rehype-caption";
 import { Caption } from "./caption";
 import { rehypeHardBreaks } from "@/lib/rehype-hard-breaks";
 import { rehypeHeadingNumbers } from "@/lib/rehype-heading-numbers";
+import { rehypeReferences } from "@/lib/rehype-references";
+import { CodeBlockPre } from "./code-block";
+
+function extractCodeLanguage(node: unknown): string {
+  const children = (node as { children?: Array<{ type?: string; tagName?: string; properties?: { className?: unknown } }> } | undefined)?.children;
+  const codeNode = Array.isArray(children)
+    ? children.find((child) => child?.type === "element" && child?.tagName === "code")
+    : undefined;
+  const raw = codeNode?.properties?.className;
+  const classes = Array.isArray(raw) ? raw.join(" ") : typeof raw === "string" ? raw : "";
+  return /(?:^|\s)language-([\w+-]+)/.exec(classes)?.[1] ?? "";
+}
 
 function safeMediaSrc(src: unknown): string | null {
   if (typeof src !== "string") return null;
@@ -62,15 +76,22 @@ export function MarkdownSurface({
       <ReactMarkdown
         rehypePlugins={[
           rehypeSearchText,
+          [rehypeKatex, { strict: false }],
           rehypeHardBreaks,
           rehypeEditorialSummary,
           rehypeCaption,
           ...(numberHeadings ? [rehypeHeadingNumbers] : []),
+          rehypeReferences,
           ...(preserveBlankLines ? [rehypePostSpacing] : []),
         ]}
-        remarkPlugins={[remarkCjkFriendly, remarkGfmSubset, remarkDirective, remarkMediaDirectives]}
+        remarkPlugins={[remarkCjkFriendly, remarkGfmSubset, remarkMath, remarkDirective, remarkMediaDirectives]}
         components={
           {
+            pre: ({ node, children, ...props }) => (
+              <CodeBlockPre language={extractCodeLanguage(node)} {...props}>
+                {children}
+              </CodeBlockPre>
+            ),
             p: ({ node: _node, className, ...props }) =>
               className?.split(" ").includes("editorial-caption") ? (
                 <Caption className={className} {...props} />
@@ -130,6 +151,9 @@ export function MarkdownSurface({
             ),
             "arch-compare": ({ diagram, heading }: { diagram?: string; heading?: string }) => (
               <ArchCompareBlock diagram={diagram} heading={heading} />
+            ),
+            "math-lab": ({ lab, heading }: { lab?: string; heading?: string }) => (
+              <MathLabBlock lab={lab} heading={heading} />
             ),
             a: ({ href, children, ...props }) => (
               <a

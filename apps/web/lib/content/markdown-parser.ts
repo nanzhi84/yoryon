@@ -2,6 +2,7 @@ import type { Image, Root } from "mdast";
 import remarkParse from "remark-parse";
 import remarkDirective from "remark-directive";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
+import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
@@ -12,6 +13,7 @@ const parser = unified()
   .use(remarkParse)
   .use(remarkCjkFriendly)
   .use(remarkGfmSubset)
+  .use(remarkMath)
   .use(remarkDirective);
 
 export function parseMarkdown(markdown: string): Root {
@@ -52,7 +54,7 @@ export function normalizeArticleHeadings(markdown: string): string {
   return markdown;
 }
 
-const DIRECTIVE_NAMES = new Set(["video", "audio", "work", "step-player", "arch-compare"]);
+const DIRECTIVE_NAMES = new Set(["video", "audio", "work", "step-player", "arch-compare", "math-lab"]);
 
 /** Compute rendered-text projection matching MarkdownSurface's HAST search nodes. */
 export function searchProjection(markdown: string) {

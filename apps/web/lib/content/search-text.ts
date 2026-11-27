@@ -38,6 +38,7 @@ const skippedTags = new Set([
   "work-reference",
   "step-player",
   "arch-compare",
+  "math-lab",
 ]);
 
 export function mapSearchText(tree: Node, decorate = false) {

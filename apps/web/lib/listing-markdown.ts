@@ -2,6 +2,8 @@ import { Fragment, isValidElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkCjkFriendly from "remark-cjk-friendly/parseOnly";
 import remarkDirective from "remark-directive";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import { remarkGfmSubset } from "./content/markdown-extensions";
 import { rehypeSearchText } from "./content/search-text";
 import { rehypePostSpacing } from "./rehype-post-spacing";
@@ -18,8 +20,8 @@ export function listingMarkdown(markdown: string, options: {
 }): RichNode[] {
   const tree = ReactMarkdown({
     children: markdown, skipHtml: true,
-    remarkPlugins: options.simple ? [remarkCjkFriendly] : [remarkCjkFriendly, remarkGfmSubset, remarkDirective, remarkMediaDirectives],
-    rehypePlugins: options.simple ? [] : [rehypeSearchText, rehypeHardBreaks, rehypeEditorialSummary, rehypeCaption, rehypePostSpacing],
+    remarkPlugins: options.simple ? [remarkCjkFriendly] : [remarkCjkFriendly, remarkGfmSubset, remarkMath, remarkDirective, remarkMediaDirectives],
+    rehypePlugins: options.simple ? [] : [rehypeSearchText, [rehypeKatex, { strict: false }], rehypeHardBreaks, rehypeEditorialSummary, rehypeCaption, rehypePostSpacing],
     ...(options.simple ? { allowedElements: ["p", "strong", "em", "br"], unwrapDisallowed: true } : {}),
   });
   function encode(value: ReactNode): RichNode[] {

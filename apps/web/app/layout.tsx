@@ -2,6 +2,7 @@ import { BrowseNavigationProvider } from "@/components/browse-navigation";
 import { Suspense } from "react";
 import { ReaderNavigationProvider } from "@/components/reader-navigation";
 import type { Metadata } from "next";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 import { NavigationMemory } from "@/components/navigation-memory";
 import { siteDescription } from "@/lib/seo";

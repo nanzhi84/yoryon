@@ -28,6 +28,13 @@ export function remarkMediaDirectives() {
           diagram: node.attributes?.diagram ?? "",
           heading: node.attributes?.heading ?? "",
         };
+      } else if (node.name === "math-lab") {
+        const data = node.data || (node.data = {});
+        data.hName = "math-lab";
+        data.hProperties = {
+          lab: node.attributes?.lab ?? "",
+          heading: node.attributes?.heading ?? "",
+        };
       }
     });
   };

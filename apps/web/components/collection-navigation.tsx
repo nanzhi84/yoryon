@@ -34,7 +34,7 @@ export function CollectionNavigation({
               <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {collection.previous ? (
               <Link
                 prefetch={true}

@@ -4,7 +4,7 @@ import type { RichNode } from "@/lib/listing";
 import { MarkdownImage } from "./markdown-image";
 import { InlineMedia } from "./inline-media";
 import { WorkReference } from "./work-reference";
-import { ArchCompareBlock, StepPlayerBlock } from "./interactive/interactive-blocks";
+import { ArchCompareBlock, MathLabBlock, StepPlayerBlock } from "./interactive/interactive-blocks";
 export function ListingRichText({ nodes }: { nodes: RichNode[] }) {
   return <>{nodes.map((node, key) => {
     if (typeof node === "string") return node;
@@ -19,7 +19,9 @@ export function ListingRichText({ nodes }: { nodes: RichNode[] }) {
       ? <StepPlayerBlock key={key} scene={props.scene} heading={typeof props.heading === "string" ? props.heading : undefined} /> : null;
     if (tag === "arch-compare") return typeof props.diagram === "string" && props.diagram
       ? <ArchCompareBlock key={key} diagram={props.diagram} heading={typeof props.heading === "string" ? props.heading : undefined} /> : null;
+    if (tag === "math-lab") return typeof props.lab === "string" && props.lab
+      ? <MathLabBlock key={key} lab={props.lab} heading={typeof props.heading === "string" ? props.heading : undefined} /> : null;
     return createElement(tag, { ...props, key, ...(tag === "a" ? { rel: "noreferrer", target: String(props.href).startsWith("http") ? "_blank" : undefined } : {}) },
-      ...(["br", "hr", "input"].includes(tag) ? [] : [<ListingRichText key="children" nodes={children} />]));
+      ...(["br", "hr", "input", "path", "line", "rect", "mspace"].includes(tag) || children.length === 0 ? [] : [<ListingRichText key="children" nodes={children} />]));
   })}</>;
 }

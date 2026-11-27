@@ -27,6 +27,7 @@ export function SearchLocation({ slug }: { slug: string }) {
     let text = "";
     while (walker.nextNode()) {
       const node = walker.currentNode as Text;
+      if (node.parentElement?.closest(".katex-mathml")) continue;
       segments.push({ node, start: text.length, end: text.length + node.length });
       text += node.data;
     }

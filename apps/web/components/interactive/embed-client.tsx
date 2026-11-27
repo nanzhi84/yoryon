@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArchCompare } from "./arch-compare";
+import { MathLab } from "./math-lab";
 import { StepPlayer } from "./step-player";
 
 function useEmbedParams(): { heading?: string | undefined } {
@@ -40,6 +41,15 @@ export function EmbedArchCompareClient({ diagram }: { diagram: string }) {
   return (
     <main data-embed-root className="embed-page-root">
       <ArchCompare diagram={diagram} heading={heading} embed />
+    </main>
+  );
+}
+
+export function EmbedMathLabClient({ lab }: { lab: string }) {
+  const { heading } = useEmbedParams();
+  return (
+    <main data-embed-root className="embed-page-root">
+      <MathLab lab={lab} heading={heading} embed />
     </main>
   );
 }

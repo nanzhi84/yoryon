@@ -11,8 +11,37 @@ export type Listing = Header & (
   | { kind: "chapters"; slug: string; items: ChapterItem[] }
   | { kind: "tags"; items: { slug: string; name: string; count: number }[] }
 );
-export const richTags = new Set("p strong em br a img ul ol li blockquote pre code span div hr h1 h2 h3 h4 h5 h6 del table thead tbody tr th td input video-player audio-player work-reference step-player arch-compare".split(" "));
-const properties = new Set("className href src alt title width height start type checked disabled id align data-search-node data-post-blank-lines data-post-trailing-lines aria-hidden ariaHidden hidden durationSec dataRoot scene diagram heading".split(" "));
+export const richTags = new Set(
+  "p strong em br a img ul ol li blockquote pre code span div hr h1 h2 h3 h4 h5 h6 del table thead tbody tr th td input video-player audio-player work-reference step-player arch-compare math-lab math semantics mrow mi mo mn msup msub msubsup mfrac msqrt mroot mover munder munderover mtable mtr mtd mtext mspace mpadded mstyle menclose mglyph mmultiscripts mprescripts none annotation svg path line rect g".split(" ")
+);
+const properties = new Set(
+  "className href src alt title width height start type checked disabled id align data-search-node data-post-blank-lines data-post-trailing-lines aria-hidden ariaHidden hidden durationSec dataRoot scene diagram lab heading xmlns display encoding mathvariant stretchy lspace rspace scriptlevel columnalign columnspacing rowspacing columnlines rowlines fence separator accent accentunder symmetric minsize maxsize movablelimits viewBox preserveAspectRatio d x y x1 y1 x2 y2 stroke strokeWidth fill focusable role".split(" ")
+);
+const safeStyleKeys = new Set([
+  "marginTop",
+  "marginBottom",
+  "marginLeft",
+  "marginRight",
+  "margin",
+  "paddingLeft",
+  "paddingRight",
+  "paddingTop",
+  "paddingBottom",
+  "height",
+  "minWidth",
+  "width",
+  "top",
+  "left",
+  "right",
+  "bottom",
+  "position",
+  "verticalAlign",
+  "borderBottomWidth",
+  "borderTopWidth",
+  "borderRightWidth",
+  "fontSize",
+  "color",
+]);
 export function safeRichProps(input: Record<string, unknown>) {
   const props: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(input)) {
@@ -20,8 +49,14 @@ export function safeRichProps(input: Record<string, unknown>) {
       if ((key === "src" || key === "href") && typeof value === "string" && /^(?:javascript|data|vbscript):/i.test(value.trim())) continue;
       props[key] = value;
     } else if (key === "style" && value && typeof value === "object") {
-      props.style = Object.fromEntries(Object.entries(value).filter(([k, v]) =>
-        ["marginTop", "margin", "height"].includes(k) && ["string", "number"].includes(typeof v)));
+      props.style = Object.fromEntries(
+        Object.entries(value).filter(
+          ([k, v]) =>
+            safeStyleKeys.has(k) &&
+            (typeof v === "number" ||
+              (typeof v === "string" && !/(?:url|expression|javascript)\s*\(|[;{}]/i.test(v)))
+        )
+      );
     }
   }
   return props;

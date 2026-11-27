@@ -1,13 +1,20 @@
 import { ArticleSummary } from "./article-summary";
+import { ArticleToc } from "./article-toc";
 import { ChapterReading } from "./chapter-reading";
+import { extractArticleToc } from "@/lib/heading-toc";
 import type { ContentDetail } from "@/lib/types";
 import { MarkdownBody } from "./markdown";
 export function ContentBody({ content }: { content: ContentDetail }) {
   const mediaSizes = Object.fromEntries(content.media.map((m) => [m.src, m]));
+  const tocItems =
+    content.type === "article" && content.bodyMarkdown
+      ? extractArticleToc(content.bodyMarkdown)
+      : [];
   return (
     <>
       <ChapterReading contentId={content.id} />
       <ArticleSummary description={content.description} markdown={content.bodyMarkdown} />
+      <ArticleToc items={tocItems} />
       {content.bodyMarkdown && (
         <div className="mt-5" data-search-content={content.slug}>
           <MarkdownBody
