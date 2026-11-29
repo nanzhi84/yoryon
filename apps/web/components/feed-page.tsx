@@ -25,7 +25,7 @@ export function FeedPage({ kind, page = 1, slug }: {
         {kind === "home" && (
           <p className="mt-6 border-t border-border pt-6 text-center text-sm text-muted-foreground">
             首页只放 10 篇，更多内容请看
-            <Link href="/c" prefetch className="ml-1 text-foreground underline underline-offset-4 hover:text-primary">
+            <Link href="/c" prefetch={false} className="ml-1 text-foreground underline underline-offset-4 hover:text-primary">
               合集
             </Link>
             。

@@ -71,7 +71,7 @@ export function WorkReference({ id, dataRoot }: { id: string; dataRoot: string }
     };
   }, [load]);
   return (
-    <div ref={host} className="not-prose my-4 rounded-lg border p-4" aria-live="polite">
+    <div ref={host} data-work-ref={JSON.stringify({ id, dataRoot })} className="not-prose my-4 rounded-lg border p-4" aria-live="polite">
       {state === "loading" && <p className="text-sm text-muted-foreground">正在加载引用作品…</p>}
       {state === "unavailable" && <p className="text-sm text-muted-foreground">引用作品已不可用</p>}
       {state === "error" && (

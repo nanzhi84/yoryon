@@ -81,7 +81,7 @@ export function ArticleToc({ items }: { items: TocItem[] }) {
           </span>
           <ChevronDown className="editorial-toc-chevron size-4 shrink-0" aria-hidden="true" />
         </summary>
-        <nav aria-label="文章目录">
+        <nav aria-label="文章目录（折叠）">
           <ol className="editorial-toc-inline-list">
             {items.map((item) => (
               <li

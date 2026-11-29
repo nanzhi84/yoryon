@@ -14,7 +14,7 @@ export function BackButton({ fallback = "/" }: { fallback?: string }) {
       writeBrowse("restore", { path }); history.back();
     } else { window.location.assign(safeReturnTo(fallback) ?? "/"); }
   }
-  return <button type="button" onClick={back} className={backControlClassName} aria-label="返回上一页">
+  return <button type="button" data-back-fallback={fallback} onClick={back} className={backControlClassName} aria-label="返回上一页">
     <ArrowLeft className="size-4" aria-hidden="true" />返回
   </button>;
 }

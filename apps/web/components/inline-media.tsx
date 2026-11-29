@@ -76,7 +76,7 @@ function InlineVideo({
     setActive(true);
   }
   return (
-    <div ref={host} className="not-prose my-2">
+    <div ref={host} data-inline-media={JSON.stringify({ src, kind: "video", durationSec: durationSec ?? null })} className="not-prose my-2">
       {active ? (
         <>
           <VideoPlayerLazy src={src} />

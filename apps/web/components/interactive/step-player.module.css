@@ -18,7 +18,7 @@
   --ip-primary: #47758f;
   --ip-mono: "JetBrains Mono", "SF Mono", SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", monospace;
   --ip-code-fg: #334155;
-  --ip-ln: #c4c0b7;
+  --ip-ln: #736f67;
   --ip-scroll-thumb: #827f78;
   font-family: var(--font-editorial-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif);
   color: var(--ip-fg);
@@ -40,7 +40,7 @@
   --ip-accent-soft: rgba(210, 154, 139, 0.16);
   --ip-primary: #9cc7dd;
   --ip-code-fg: #d6d2ca;
-  --ip-ln: #5e5b54;
+  --ip-ln: #969188;
   --ip-scroll-thumb: #76726a;
 }
 
@@ -243,7 +243,7 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: #8c877e;
+  color: #6c6860;
   font-family: var(--ip-mono);
   font-size: 12.5px;
   font-weight: 500;
@@ -524,14 +524,14 @@
 }
 
 /* Tufte Low-Noise Syntax Palette (Light + Dark) */
-.codeGrid :global(.t-pun)    { color: #94a3b8; font-weight: 400; }
+.codeGrid :global(.t-pun)    { color: #64748b; font-weight: 400; }
 .codeGrid :global(.t-key)    { color: #334155; font-weight: 500; }
 .codeGrid :global(.t-val)    { color: #475569; }
 .codeGrid :global(.t-num)    { color: #475569; }
 .codeGrid :global(.t-val-hi) { color: #2b5c8a; font-weight: 500; }
 .codeGrid :global(.t-ok)     { color: #2f6b47; font-weight: 500; }
 .codeGrid :global(.t-err)    { color: #b53d2e; font-weight: 500; }
-.codeGrid :global(.t-cmt)    { color: #94a3b8; font-weight: 400; }
+.codeGrid :global(.t-cmt)    { color: #64748b; font-weight: 400; }
 .codeGrid :global(.lf-badge) {
   display: inline-block;
   padding: 0 4px;
@@ -544,14 +544,14 @@
   vertical-align: baseline;
 }
 
-:global(.dark) .codeGrid :global(.t-pun)    { color: #717680; }
+:global(.dark) .codeGrid :global(.t-pun)    { color: #9da3ae; }
 :global(.dark) .codeGrid :global(.t-key)    { color: #e2dfd7; }
 :global(.dark) .codeGrid :global(.t-val)    { color: #b9b5ab; }
 :global(.dark) .codeGrid :global(.t-num)    { color: #b9b5ab; }
 :global(.dark) .codeGrid :global(.t-val-hi) { color: #8ec1df; }
 :global(.dark) .codeGrid :global(.t-ok)     { color: #84c598; }
 :global(.dark) .codeGrid :global(.t-err)    { color: #ef8a7a; }
-:global(.dark) .codeGrid :global(.t-cmt)    { color: #7d7971; }
+:global(.dark) .codeGrid :global(.t-cmt)    { color: #9c978e; }
 :global(.dark) .codeGrid :global(.lf-badge) {
   background: #272622;
   border-color: #3a3832;

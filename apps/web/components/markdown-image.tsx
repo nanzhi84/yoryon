@@ -16,7 +16,7 @@ export function MarkdownImage(props: ImgHTMLAttributes<HTMLImageElement>) {
   }, [open]);
   return <span>
     {failed ? <span role="alert">图片加载失败。<button type="button" onClick={() => { setFailed(false); setRetry(n => n + 1); }}>重试</button></span>
-      : <button type="button" onClick={() => setOpen(true)} className="block w-full max-w-full cursor-zoom-in" style={{ width: intrinsicWidth }} aria-label={`查看图片：${props.alt || "作品图片"}`}>
+      : <button type="button" data-lightbox-btn onClick={() => setOpen(true)} className="block w-full max-w-full cursor-zoom-in" style={{ width: intrinsicWidth }} aria-label={`查看图片：${props.alt || "作品图片"}`}>
         <img {...props} key={retry} onError={() => setFailed(true)} />
       </button>}
     {open && createPortal(<dialog ref={dialog} aria-label="图片预览，按Esc或点击空白关闭" onClose={() => setOpen(false)}

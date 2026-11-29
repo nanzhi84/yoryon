@@ -53,7 +53,7 @@ export function ContentEntry({
             prefetch={false}
             href={`/p/${item.slug}`}
             aria-label={`查看 ${formatDate(item.publishedAt)} 的帖子详情`}
-            className="mt-3 block w-fit hover:underline"
+            className="mt-2 inline-flex min-h-6 w-fit items-center hover:underline"
           >
             {date}
           </Link>
@@ -65,7 +65,7 @@ export function ContentEntry({
 export function CollectionEntry({ item }: { item: CollectionRow }) {
   return (
     <article className="group py-5">
-      <Link prefetch={true} href={`/c/${item.slug}`} className="block">
+      <Link prefetch={false} href={`/c/${item.slug}`} className="block">
         <h2 className="text-lg font-medium leading-[26px] group-hover:underline underline-offset-4">
           {item.title}
         </h2>

@@ -27,8 +27,19 @@ function useEmbedParams(): { heading?: string | undefined } {
   return { heading };
 }
 
+const usePlaceholders = process.env.NEXT_PUBLIC_STATIC_ISLANDS === "1";
+
 export function EmbedStepPlayerClient({ scene }: { scene: string }) {
   const { heading } = useEmbedParams();
+  if (usePlaceholders) {
+    return (
+      <main data-embed-root className="embed-page-root">
+        <div data-island="step-player" data-scene={scene} data-embed="true" data-island-eager="true" className="not-prose">
+          <div className="island-placeholder island-placeholder-step" />
+        </div>
+      </main>
+    );
+  }
   return (
     <main data-embed-root className="embed-page-root">
       <StepPlayer scene={scene} heading={heading} embed />
@@ -47,6 +58,15 @@ export function EmbedArchCompareClient({ diagram }: { diagram: string }) {
 
 export function EmbedMathLabClient({ lab }: { lab: string }) {
   const { heading } = useEmbedParams();
+  if (usePlaceholders) {
+    return (
+      <main data-embed-root className="embed-page-root">
+        <div data-island="math-lab" data-lab={lab} data-embed="true" data-island-eager="true" className="not-prose">
+          <div className="island-placeholder island-placeholder-math" />
+        </div>
+      </main>
+    );
+  }
   return (
     <main data-embed-root className="embed-page-root">
       <MathLab lab={lab} heading={heading} embed />

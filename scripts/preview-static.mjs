@@ -3,6 +3,7 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream";
+import { createBrotliCompress, createGzip, constants as zlibConstants } from "node:zlib";
 
 const directory = resolve(import.meta.dirname, "../apps/web/out");
 const portIndex = process.argv.indexOf("--port");
@@ -35,6 +36,8 @@ const mime = {
   ".wav": "audio/wav",
   ".xml": "application/xml; charset=utf-8",
 };
+const compressible = new Set([".html", ".txt", ".json", ".js", ".css", ".svg", ".xml", ".ico"]);
+
 createServer(async (request, response) => {
   if (!["GET", "HEAD"].includes(request.method)) {
     response.writeHead(405, { Allow: "GET, HEAD" });
@@ -69,9 +72,14 @@ createServer(async (request, response) => {
     info = await stat(file);
     status = 404;
   }
+  const ext = extname(file).toLowerCase();
+  const isImmutable =
+    pathname.startsWith("/assets/") ||
+    pathname.startsWith("/media/_opt/") ||
+    pathname.startsWith("/data/static/");
   const headers = {
-    "Content-Type": mime[extname(file)] ?? "application/octet-stream",
-    "Cache-Control": "no-cache",
+    "Content-Type": mime[ext] ?? "application/octet-stream",
+    "Cache-Control": isImmutable ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",
     "Accept-Ranges": "bytes",
   };
@@ -103,6 +111,35 @@ createServer(async (request, response) => {
     status = 206;
     headers["Content-Range"] = `bytes ${start}-${end}/${info.size}`;
   }
+
+  const acceptEncoding = String(request.headers["accept-encoding"] ?? "");
+  const canCompress = status === 200 && !range && info.size > 512 && compressible.has(ext);
+  const encoding = canCompress
+    ? /\bbr\b/.test(acceptEncoding)
+      ? "br"
+      : /\bgzip\b/.test(acceptEncoding)
+        ? "gzip"
+        : null
+    : null;
+
+  if (encoding) {
+    headers["Content-Encoding"] = encoding;
+    headers["Vary"] = "Accept-Encoding";
+    response.writeHead(status, headers);
+    if (request.method === "HEAD") {
+      response.end();
+      return;
+    }
+    const stream = createReadStream(file);
+    const encoder =
+      encoding === "br"
+        ? createBrotliCompress({ params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 } })
+        : createGzip({ level: 6 });
+    response.on("close", () => stream.destroy());
+    pipeline(stream, encoder, response, () => {});
+    return;
+  }
+
   response.writeHead(status, { ...headers, "Content-Length": Math.max(0, end - start + 1) });
   if (request.method === "HEAD" || !info.size) {
     response.end();

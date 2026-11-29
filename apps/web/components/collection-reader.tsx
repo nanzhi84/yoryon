@@ -21,7 +21,18 @@ export function CollectionReader({ collection, listing, source, first, page, rev
   const base = `/c/${collection.slug}`;
   const orderedBase = reverse ? `${base}/reverse` : base;
   const lastPage = last ? Math.floor((reverse ? collection.total - last.position : last.position - 1) / PAGE_SIZE) + 1 : 1;
-  return <main className="py-5">
+  const readerMeta = JSON.stringify({
+    id: collection.id,
+    slug: collection.slug,
+    total: collection.total,
+    page,
+    reverse,
+    lookup,
+    base,
+    orderedBase,
+    first,
+  });
+  return <main className="py-5" data-collection-reader={readerMeta}>
     <BackLink href="/c">返回合集</BackLink>
     <header className="mt-3">
       <p className="text-sm text-muted-foreground">合集 · {collection.total} 篇</p>
@@ -29,7 +40,7 @@ export function CollectionReader({ collection, listing, source, first, page, rev
       {description}
       <p className="mt-3 text-xs text-muted-foreground"><time dateTime={collection.updatedAt}>更新于 {formatDate(collection.updatedAt)}</time></p>
       {start && <div className="mt-5 flex min-h-11 flex-wrap items-center gap-3">
-        <Link prefetch href={chapterHref(start.slug, collection.slug)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground">
+        <Link prefetch={false} href={chapterHref(start.slug, collection.slug)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground">
           {last ? "继续阅读" : "开始阅读"}<ArrowRight className="size-4" aria-hidden="true" />
         </Link>
         {last && <p className="text-xs text-muted-foreground">上次读到：{last.title || last.slug}
@@ -42,8 +53,8 @@ export function CollectionReader({ collection, listing, source, first, page, rev
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-semibold">章节目录</h2>
         <nav aria-label="目录排序" className="flex items-center gap-3 text-sm">
-          <Link prefetch href={base} aria-current={!reverse ? "page" : undefined} className={`flex min-h-11 items-center ${!reverse ? "text-primary" : ""}`}>正序</Link>
-          <Link prefetch href={`${base}/reverse`} aria-current={reverse ? "page" : undefined} className={`flex min-h-11 items-center ${reverse ? "text-primary" : ""}`}>倒序</Link>
+          <Link prefetch={false} href={base} aria-current={!reverse ? "page" : undefined} className={`flex min-h-11 items-center ${!reverse ? "text-primary" : ""}`}>正序</Link>
+          <Link prefetch={false} href={`${base}/reverse`} aria-current={reverse ? "page" : undefined} className={`flex min-h-11 items-center ${reverse ? "text-primary" : ""}`}>倒序</Link>
         </nav>
       </div>
       {!items.length && <p className="py-6 text-center text-sm text-muted-foreground">合集暂无已发布章节。</p>}

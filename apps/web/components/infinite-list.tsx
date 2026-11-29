@@ -71,7 +71,19 @@ export function InfiniteList({ initial, source, base, lastId }: {
       if (!lifecycle.current?.signal.aborted) setLoading(false);
     });
   }, [next, pages, persist]);
-  return <div data-browse-ready={ready ? "true" : "false"}>
+  const infiniteMeta = pages > 1 || first > 1
+    ? JSON.stringify({
+        source,
+        base,
+        first,
+        pages,
+        total: initial.total,
+        kind: initial.kind,
+        pinned: initial.kind === "feed" ? initial.pinned : false,
+        slug: initial.kind === "chapters" ? initial.slug : undefined,
+      })
+    : undefined;
+  return <div data-browse-ready={ready ? "true" : "false"} data-infinite-list={infiniteMeta}>
     {first > 1 && <a href={pagePath(base, 1)} className="my-3 inline-flex min-h-11 items-center text-sm text-primary underline">从头浏览</a>}
     <div className="divide-y divide-border">
       {Array.from({ length: end - first + 1 }, (_, index) => first + index).map(page => <ListingSegment key={page}

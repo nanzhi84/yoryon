@@ -8,6 +8,7 @@ import {
   MathText,
   RangeSliderField,
   SegmentedTabs,
+  plainMathText,
   SvgAxes,
   SvgLabel,
   clamp,
@@ -340,6 +341,7 @@ export function NonDifferentiableLab({ heading }: { heading: string }) {
           items={CASES.map((c) => ({
             id: c.id,
             label: <MathText text={c.tabText} />,
+            ariaLabel: plainMathText(c.tabText),
           }))}
           activeId={caseId}
           onSelect={selectCase}

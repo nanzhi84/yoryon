@@ -69,7 +69,7 @@ export function HeaderMenu({ label, trigger, triggerClassName, panelClassName, a
       }}>
       {trigger}
     </Button>
-    <div ref={panel} id={id} popover="auto" role="menu" aria-label={label}
+    <div ref={panel} id={id} popover="auto" role="menu" aria-label={label} data-header-menu-panel={align}
       className={`fixed inset-auto m-0 overflow-y-auto rounded-md border border-border bg-background text-foreground shadow-md ${panelClassName}`}
       onToggle={event => {
         const opening = event.newState === "open";

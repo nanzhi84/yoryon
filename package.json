@@ -12,8 +12,15 @@
     "preview": "node scripts/preview-static.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "tsx": "^4.20.6"
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.34",
+    "postcss-selector-parser": "^7.2.1",
+    "preact": "^11.2.0",
+    "sharp": "^0.35.5",
+    "subset-font": "^2.9.0",
+    "svgo": "^4.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
   },
   "packageManager": "pnpm@11.8.0"
 }

@@ -8,6 +8,7 @@ import {
   MathText,
   RangeSliderField,
   SegmentedTabs,
+  plainMathText,
   SvgAxes,
   SvgLabel,
   clamp,
@@ -240,6 +241,7 @@ export function FtcAreaFnLab({ heading }: { heading: string }) {
           items={PRESETS.map((p) => ({
             id: p.id,
             label: <MathText text={p.tabText} />,
+            ariaLabel: plainMathText(p.tabText),
           }))}
           activeId={presetId}
           onSelect={selectPreset}

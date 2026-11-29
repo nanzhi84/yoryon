@@ -27,6 +27,7 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="icon"
+      data-theme-toggle
       className="size-11 text-muted-foreground"
       aria-label={dark ? "切换为浅色外观" : "切换为深色外观"}
       aria-pressed={dark}

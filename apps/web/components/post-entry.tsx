@@ -35,7 +35,7 @@ export function PostEntry({ id, children }: { id: string; children: ReactNode })
     );
   }
   return (
-    <div className="mt-2">
+    <div className="mt-2" data-post-entry={id}>
       <div
         ref={host}
         id={`post-${id}`}

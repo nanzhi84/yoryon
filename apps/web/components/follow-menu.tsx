@@ -83,6 +83,7 @@ function FollowSurface({ mobile }: { mobile: boolean }) {
         <AccountLabel account={account} status={copyStatus} />
       </a> : <button type="button" role={mobile ? undefined : "menuitem"} tabIndex={mobile ? undefined : -1}
         className={rowClass} aria-label={`复制公众号名称：${account.name}`}
+        data-copy-wechat={account.name}
         aria-disabled={copyStatus === "pending" || undefined}
         onClick={() => void copyName(account.name)}>
         <AccountLabel account={account} status={copyStatus} />

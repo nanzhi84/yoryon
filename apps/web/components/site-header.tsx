@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Search } from "lucide-react";
 import { HeaderMenu } from "./header-menu";
 import { ThemeToggle } from "./theme-toggle";
 import { FollowMenu } from "./follow-menu";
 
-const avatar = new URL("./header-avatar.png", import.meta.url).href;
+const avatar = new URL("./header-avatar.webp", import.meta.url).href;
 
 export function SiteHeader() {
   const pathname = usePathname().replace(/\/$/, "") || "/";
@@ -32,13 +31,13 @@ export function SiteHeader() {
             href="/"
             className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-sm text-[22px] font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-[360px]:gap-1.5 max-[360px]:text-lg"
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={avatar}
               alt=""
               width={32}
               height={32}
-              loading="eager"
-              fetchPriority="low"
+              decoding="async"
               className="size-8 rounded-full border border-surface-border object-cover object-[50%_30%] max-[360px]:size-6"
             />
             <span>Yoryon</span>
@@ -76,7 +75,7 @@ export function SiteHeader() {
             <span className={`${tabLabelClass} ${postsActive ? "after:bg-primary" : ""}`}>帖子</span>
           </Link>
           <Link
-            prefetch={true}
+            prefetch={false}
             href="/c"
             aria-current={collectionActive ? (pathname === "/c" ? "page" : "location") : undefined}
             className={`${tabClass} ${collectionActive ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground"}`}

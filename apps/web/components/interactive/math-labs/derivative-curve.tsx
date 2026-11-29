@@ -298,6 +298,7 @@ export function DerivativeCurveLab({ heading }: { heading: string }) {
           items={PRESETS.map((p) => ({
             id: p.id,
             label: <MathTex tex={p.tabTex} />,
+            ariaLabel: p.fPlain,
           }))}
           activeId={presetId}
           onSelect={selectPreset}

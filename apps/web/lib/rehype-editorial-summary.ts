@@ -25,6 +25,8 @@ export function rehypeEditorialSummary() {
       const valid = block?.tagName === "p" ? Boolean(textOf(block).trim())
         : ["ol", "ul"].includes(block?.tagName ?? "") && block?.children?.some(node => node.tagName === "li");
       if (!valid) continue;
+      // Keep summary card headings strictly at h2 (under article h1) so heading order never skips a level.
+      heading.tagName = "h2";
       children.splice(index, next - index + 1, {
         type: "element",
         tagName: "section",

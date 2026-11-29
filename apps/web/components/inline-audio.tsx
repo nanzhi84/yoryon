@@ -139,7 +139,7 @@ export function InlineAudio({
     };
   }, [id]);
   return (
-    <div ref={host} className="not-prose my-2">
+    <div ref={host} data-inline-media={JSON.stringify({ src, kind: "audio", durationSec: durationSec ?? null })} className="not-prose my-2">
       <div className="flex min-h-11 items-center gap-3">
         <button
           type="button"

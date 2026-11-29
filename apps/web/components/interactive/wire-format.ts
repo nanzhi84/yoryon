@@ -4,8 +4,8 @@ export const CHANNEL_ACCENT: Record<WireTagClass, string> = {
   "tag-req": "#366996",
   "tag-res": "#3a7039",
   "tag-sse": "#64549d",
-  "tag-clay": "#c45938",
-  "tag-log": "#a66e18",
+  "tag-clay": "#b5442e",
+  "tag-log": "#8f5c0e",
   "tag-err": "#b53d2e",
 };
 

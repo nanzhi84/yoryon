@@ -541,7 +541,7 @@ function StepPlayerSurface({
                 type="button"
                 className={`${styles.quietBtn} ${styles.quietBtnMono}`}
                 title="切换播放倍速"
-                aria-label="切换播放倍速"
+                aria-label={`${SPEEDS[speedIdx]?.lbl ?? "1.0×"} 切换播放倍速`}
                 onClick={onCycleSpeed}
               >
                 {SPEEDS[speedIdx]?.lbl ?? "1.0×"}
@@ -709,14 +709,17 @@ function StepPlayerSurface({
 
 export function StepPlayer({
   scene,
+  sceneDef: providedSceneDef,
   heading,
   embed = false,
 }: {
   scene: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  sceneDef?: StepSceneDefinition<any> | null | undefined;
   heading?: string | undefined;
   embed?: boolean | undefined;
 }) {
-  const sceneDef = getStepScene(scene);
+  const sceneDef = providedSceneDef ?? getStepScene(scene);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   const [stepIdx, setStepIdx] = useState(0);

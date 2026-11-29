@@ -281,6 +281,7 @@ export function DerivativeTangentLab({ heading }: { heading: string }) {
           items={PRESETS.map((p) => ({
             id: p.id,
             label: <MathTex tex={p.tabTex} />,
+            ariaLabel: p.formulaPlain,
           }))}
           activeId={presetId}
           onSelect={selectPreset}

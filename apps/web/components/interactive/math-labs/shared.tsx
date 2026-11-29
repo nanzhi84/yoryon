@@ -20,7 +20,7 @@ export const INK = {
   green: "#2f6b47",
   greenSoft: "#e2f0e6",
   greenFill: "rgba(47, 107, 71, 0.18)",
-  amber: "#a66d14",
+  amber: "#935d0c",
   amberSoft: "#f8ebd0",
   amberFill: "rgba(202, 138, 28, 0.34)",
   purple: "#64549d",
@@ -627,6 +627,19 @@ export function RangeSliderField({
   );
 }
 
+export function plainMathText(raw: string): string {
+  return raw
+    .replace(/\$/g, "")
+    .replace(/\\t?frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2")
+    .replace(/\\(sin|cos|tan|ln|log|exp)\b/g, "$1")
+    .replace(/\\times/g, "×")
+    .replace(/\\cdot/g, "·")
+    .replace(/\\,|\\;|\\quad/g, " ")
+    .replace(/[{}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function SegmentedTabs<T extends string>({
   ariaLabel,
   items,
@@ -634,7 +647,7 @@ export function SegmentedTabs<T extends string>({
   onSelect,
 }: {
   ariaLabel: string;
-  items: readonly { id: T; label: ReactNode }[];
+  items: readonly { id: T; label: ReactNode; ariaLabel?: string }[];
   activeId: T;
   onSelect: (id: T) => void;
 }) {
@@ -671,6 +684,7 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             tabIndex={selected ? 0 : -1}
             aria-selected={selected}
+            aria-label={item.ariaLabel}
             className={`${styles.tabBtn} ${selected ? styles.tabActive : ""}`}
             onClick={() => onSelect(item.id)}
           >

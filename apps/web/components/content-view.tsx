@@ -14,7 +14,12 @@ export function ContentView({ initial: content }: { initial: StaticContent }) {
       <SiteHeader />
       <Suspense fallback={null}>
         <ChapterContextProvider contentId={content.id} collections={content.collections}>
-          <main className="editorial-reader py-5">
+          <main
+            className="editorial-reader py-5"
+            data-content-id={content.id}
+            data-content-slug={content.slug}
+            data-content-collections={content.collections.length ? JSON.stringify(content.collections) : undefined}
+          >
             <ChapterBackButton contentId={content.id} />
             <Suspense fallback={null}>
               <SearchLocation slug={content.slug} />
@@ -46,7 +51,7 @@ export function ContentView({ initial: content }: { initial: StaticContent }) {
                   ))}
                   {content.collections.map((c) => (
                     <Link
-                      prefetch={true}
+                      prefetch={false}
                       key={c.slug}
                       href={`/c/${c.slug}`}
                       className="hover:text-foreground"

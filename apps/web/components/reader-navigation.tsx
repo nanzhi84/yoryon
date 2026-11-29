@@ -40,7 +40,7 @@ export function ReaderLink({
   const { setHint } = useContext(ReaderContext);
   return (
     <Link
-      prefetch={true}
+      prefetch={false}
       href={`/p/${item.slug}`}
       className={className ?? ""}
       {...(ariaLabel ? { "aria-label": ariaLabel } : {})}

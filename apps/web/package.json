@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx ../../scripts/prepare-static-data.ts && next dev -p 3000",
-    "build": "tsx ../../scripts/prepare-static-data.ts && next build",
+    "build": "tsx ../../scripts/prepare-static-data.ts && NEXT_PUBLIC_STATIC_ISLANDS=1 next build && tsx ../../scripts/optimize-static-out.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -45,6 +45,7 @@
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "preact": "^11.2.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   }

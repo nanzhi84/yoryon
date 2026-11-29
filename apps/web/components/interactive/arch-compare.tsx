@@ -40,12 +40,20 @@ export function ArchCompare({
   const wrapperClass = embed
     ? `not-prose ${styles.embedContainer} ${styles.root}`
     : `not-prose editorial-breakout ${styles.root}`;
+  const lensesPayload = JSON.stringify(
+    spec.lenses.map((l) => ({ id: l.id, badge: l.badge, summaryHtml: l.summaryHtml }))
+  ).replace(/</g, "\\u003c");
 
   return (
-    <div className={wrapperClass}>
+    <div
+      className={wrapperClass}
+      data-arch-compare={diagram}
+      data-active-class={styles.lensActive}
+    >
+      <script type="application/json" data-arch-lenses dangerouslySetInnerHTML={{ __html: lensesPayload }} />
       <div className={styles.shell}>
         <div className={styles.head}>
-          <span className={styles.heading}>{headingText}</span>
+          <span className={styles.heading} data-arch-heading>{headingText}</span>
           <div
             className={styles.lensRail}
             role="tablist"
@@ -75,6 +83,7 @@ export function ArchCompare({
                   }}
                   type="button"
                   role="tab"
+                  data-lens-id={lens.id}
                   tabIndex={selected ? 0 : -1}
                   className={`${styles.lensBtn} ${selected ? styles.lensActive : ""}`}
                   aria-selected={selected}
@@ -88,15 +97,16 @@ export function ArchCompare({
         </div>
 
         <div className={styles.svgWrap}>
-          <div className={styles.svgStage} ref={svgContainerRef}>
+          <div className={styles.svgStage} ref={svgContainerRef} data-arch-stage>
             {spec.renderSvg()}
           </div>
         </div>
 
         <div className={styles.foot}>
-          <span className={styles.footBadge}>{currentLens.badge}</span>
+          <span className={styles.footBadge} data-arch-badge>{currentLens.badge}</span>
           <p
             className={styles.footText}
+            data-arch-summary
             aria-live="polite"
             dangerouslySetInnerHTML={{ __html: currentLens.summaryHtml }}
           />
