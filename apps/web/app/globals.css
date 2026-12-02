@@ -653,7 +653,7 @@ body:has([data-embed-root]) {
 }
 
 /* Defer off-screen rendering cost for heavy below-the-fold editorial sections, appendices, and figures. */
-.editorial-reader .prose-yoryon:not(.prose-post) > :nth-child(n + 12):not(.editorial-breakout):not(.editorial-references) {
+.editorial-reader .prose-yoryon:not(.prose-post) > :nth-child(n + 12):not(.editorial-breakout):not([data-island]):not(.editorial-references) {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 4lh;
 }
@@ -661,7 +661,7 @@ body:has([data-embed-root]) {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 220px;
 }
-.prose-yoryon .editorial-breakout {
+.prose-yoryon .editorial-breakout:not(:has(dialog[open])) {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 520px;
 }

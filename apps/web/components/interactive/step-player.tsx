@@ -712,12 +712,14 @@ export function StepPlayer({
   sceneDef: providedSceneDef,
   heading,
   embed = false,
+  bare = false,
 }: {
   scene: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   sceneDef?: StepSceneDefinition<any> | null | undefined;
   heading?: string | undefined;
   embed?: boolean | undefined;
+  bare?: boolean | undefined;
 }) {
   const sceneDef = providedSceneDef ?? getStepScene(scene);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
@@ -815,12 +817,8 @@ export function StepPlayer({
   };
 
   const openInNewTab = embed && isFramed;
-  const wrapperClass = embed
-    ? `not-prose ${styles.embedContainer} ${styles.root}`
-    : `not-prose editorial-breakout ${styles.root}`;
-
-  return (
-    <div className={wrapperClass}>
+  const content = (
+    <>
       <StepPlayerSurface
         {...sharedProps}
         pausedByModal={isZoomed}
@@ -846,6 +844,16 @@ export function StepPlayer({
           )}
         </div>
       </dialog>
-    </div>
+    </>
   );
+
+  if (bare) {
+    return content;
+  }
+
+  const wrapperClass = embed
+    ? `not-prose ${styles.embedContainer} ${styles.root}`
+    : `not-prose editorial-breakout ${styles.root}`;
+
+  return <div className={wrapperClass}>{content}</div>;
 }

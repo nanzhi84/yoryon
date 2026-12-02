@@ -290,12 +290,15 @@ export function mount(el, opts = {}) {
       vKey,
       `
 import { render, h } from "preact";
+import styles from ${JSON.stringify(join(interactiveDir, "step-player.module.css"))};
 import { StepPlayer } from ${JSON.stringify(join(interactiveDir, "step-player.tsx"))};
 import { ${spec.exportName} } from ${JSON.stringify(join(interactiveDir, "step-scenes", spec.file))};
 export function mount(el, opts = {}) {
-  el.className = "";
+  el.className = opts.embed
+    ? "not-prose " + styles.embedContainer + " " + styles.root
+    : "not-prose editorial-breakout " + styles.root;
   el.innerHTML = "";
-  render(h(StepPlayer, { scene: ${spec.exportName}.id, sceneDef: ${spec.exportName}, heading: opts.heading, embed: Boolean(opts.embed) }), el);
+  render(h(StepPlayer, { scene: ${spec.exportName}.id, sceneDef: ${spec.exportName}, heading: opts.heading, embed: Boolean(opts.embed), bare: true }), el);
 }
 `
     );
